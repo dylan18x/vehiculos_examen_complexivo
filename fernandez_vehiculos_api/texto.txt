@@ -1,0 +1,17 @@
+CREATE USER fernandez_fernandez_vehiculos_user WITH PASSWORD 'admin123';
+CREATE DATABASE fernandez_vehiculos_db OWNER fernandez_fernandez_vehiculos_user;
+
+\c fernandez_vehiculos_db
+
+ALTER SCHEMA public OWNER TO fernandez_fernandez_vehiculos_user;
+GRANT ALL ON SCHEMA public TO fernandez_fernandez_vehiculos_user;
+GRANT CREATE ON SCHEMA public TO fernandez_fernandez_vehiculos_user;
+
+ALTER DEFAULT PRIVILEGES FOR USER fernandez_fernandez_vehiculos_user IN SCHEMA public
+GRANT ALL ON TABLES TO fernandez_fernandez_vehiculos_user;
+
+ALTER DEFAULT PRIVILEGES FOR USER fernandez_fernandez_vehiculos_user IN SCHEMA public
+GRANT ALL ON SEQUENCES TO fernandez_fernandez_vehiculos_user;
+
+ALTER DEFAULT PRIVILEGES FOR USER fernandez_fernandez_vehiculos_user IN SCHEMA public
+GRANT ALL ON FUNCTIONS TO fernandez_fernandez_vehiculos_user;
